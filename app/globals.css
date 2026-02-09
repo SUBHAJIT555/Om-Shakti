@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 3.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 3.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 3.9%;
+  --primary: 0 0% 9%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 0 0% 96.1%;
+  --secondary-foreground: 0 0% 9%;
+  --muted: 0 0% 96.1%;
+  --muted-foreground: 0 0% 45.1%;
+  --accent: 0 0% 96.1%;
+  --accent-foreground: 0 0% 9%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 89.8%;
+  --input: 0 0% 89.8%;
+  --ring: 0 0% 3.9%;
+  --radius: 0.5rem;
+}
+
+/* Prevent body scroll when sheet/dialog is open */
+body:has([data-state="open"]) {
+  overflow: hidden;
+}
+
+/* Alternative: prevent scroll on html when dialog is open */
+html:has([data-state="open"]) {
+  overflow: hidden;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+@theme {
+  --font-lora: var(--font-lora);
+  --font-merriweather: var(--font-merriweather);
+}
+
+
+
+/* Hero section background image fix - prevent stretching */
+.hero-parallax-bg {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+}
+
+/* Target the parallax background image element (react-parallax uses background-image) */
+.hero-parallax-bg > div {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+}
+
+/* Target any img elements */
+.hero-parallax-bg img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  min-height: 100vh !important;
+}
+
+/* Ensure parallax container maintains proper dimensions */
+.hero-parallax-bg .react-parallax {
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+}
+
+/* Responsive background sizing for smaller devices */
+@media (max-width: 768px) {
+  .hero-parallax-bg {
+    background-size: cover !important;
+    background-position: center center !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+  }
+
+  .hero-parallax-bg > div {
+    background-size: cover !important;
+    background-position: center center !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+  }
+
+  .hero-parallax-bg img {
+    object-fit: cover !important;
+    object-position: center center !important;
+    min-height: 100vh !important;
+    height: 100vh !important;
+  }
+}
+
+/* Additional fix for very small screens */
+@media (max-width: 480px) {
+  .hero-parallax-bg {
+    height: 100vh !important;
+    min-height: 100vh !important;
+  }
+
+  .hero-parallax-bg > div {
+    height: 100vh !important;
+    min-height: 100vh !important;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+
+  .hero-parallax-bg img {
+    min-height: 100vh !important;
+    height: 100vh !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+}
+
+.ctaButton {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  outline: none;
+  letter-spacing: 0.025em;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaButton:hover {
+  transform: scale(1.05);
+}
+
+.ctaButton:active {
+  transform: scale(0.95);
+}
+
+.ctaButton:focus {
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 4px #3b82f6;
+}
+
+.ctaButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Variants */
+.default {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  color: white;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.3);
+}
+
+.default:hover {
+  box-shadow: 0 20px 30px -10px rgba(37, 99, 235, 0.4);
+}
+
+.outline {
+  background: transparent;
+  color: #2563eb;
+  border: 2px solid #2563eb;
+}
+
+.outline:hover {
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.ghost {
+  background: transparent;
+  color: #374151;
+}
+
+.ghost:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Sizes */
+.defaultSize {
+  font-size: 1rem;
+  padding: 1rem 2rem;
+  min-height: 3.5rem;
+}
+
+.sm {
+  font-size: 0.875rem;
+  padding: 0.75rem 1.5rem;
+  min-height: 3rem;
+}
+
+.lg {
+  font-size: 1.125rem;
+  padding: 1.25rem 2.5rem;
+  min-height: 4rem;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.ctaButton:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Hide scrollbar but keep scrolling functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Hide scrollbars globally for html and body */
+html,
+body {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+  ::selection {
+    background: #000;
+    color: #fff;
+  }
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
